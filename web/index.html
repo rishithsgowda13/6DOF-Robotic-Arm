@@ -29,23 +29,23 @@
 
     <div class="grid">
         <div class="label">Shoulder & Base</div>
-        <button onmousedown="send('A')" onmouseup="stop()" ontouchstart="send('A')" ontouchend="stop()">Shoulder UP</button> 
-        <button onmousedown="send('B')" onmouseup="stop()" ontouchstart="send('B')" ontouchend="stop()">Shoulder DN</button>
+        <button onmousedown="send('A')" onmouseup="stop()" onmouseleave="stop()" ontouchstart="send('A')" ontouchend="stop()" ontouchcancel="stop()">Shoulder UP</button> 
+        <button onmousedown="send('B')" onmouseup="stop()" onmouseleave="stop()" ontouchstart="send('B')" ontouchend="stop()" ontouchcancel="stop()">Shoulder DN</button>
         
-        <button onmousedown="send('D')" onmouseup="stop()" ontouchstart="send('D')" ontouchend="stop()">Base LEFT</button>   
-        <button onmousedown="send('C')" onmouseup="stop()" ontouchstart="send('C')" ontouchend="stop()">Base RIGHT</button>
+        <button onmousedown="send('D')" onmouseup="stop()" onmouseleave="stop()" ontouchstart="send('D')" ontouchend="stop()" ontouchcancel="stop()">Base LEFT</button>   
+        <button onmousedown="send('C')" onmouseup="stop()" onmouseleave="stop()" ontouchstart="send('C')" ontouchend="stop()" ontouchcancel="stop()">Base RIGHT</button>
         
         <div class="label">Elbow & Wrist</div>
-        <button onmousedown="send('w')" onmouseup="stop()" ontouchstart="send('w')" ontouchend="stop()">Elbow UP</button>    
-        <button onmousedown="send('s')" onmouseup="stop()" ontouchstart="send('s')" ontouchend="stop()">Elbow DN</button>
-        <button onmousedown="send('u')" onmouseup="stop()" ontouchstart="send('u')" ontouchend="stop()">Wrist P UP</button> 
-        <button onmousedown="send('j')" onmouseup="stop()" ontouchstart="send('j')" ontouchend="stop()">Wrist P DN</button>
-        <button onmousedown="send('e')" onmouseup="stop()" ontouchstart="send('e')" ontouchend="stop()">Wrist Roll L</button>  
-        <button onmousedown="send('r')" onmouseup="stop()" ontouchstart="send('r')" ontouchend="stop()">Wrist Roll R</button>
+        <button onmousedown="send('w')" onmouseup="stop()" onmouseleave="stop()" ontouchstart="send('w')" ontouchend="stop()" ontouchcancel="stop()">Elbow UP</button>    
+        <button onmousedown="send('s')" onmouseup="stop()" onmouseleave="stop()" ontouchstart="send('s')" ontouchend="stop()" ontouchcancel="stop()">Elbow DN</button>
+        <button onmousedown="send('u')" onmouseup="stop()" onmouseleave="stop()" ontouchstart="send('u')" ontouchend="stop()" ontouchcancel="stop()">Wrist P UP</button> 
+        <button onmousedown="send('j')" onmouseup="stop()" onmouseleave="stop()" ontouchstart="send('j')" ontouchend="stop()" ontouchcancel="stop()">Wrist P DN</button>
+        <button onmousedown="send('e')" onmouseup="stop()" onmouseleave="stop()" ontouchstart="send('e')" ontouchend="stop()" ontouchcancel="stop()">Wrist Roll L</button>  
+        <button onmousedown="send('r')" onmouseup="stop()" onmouseleave="stop()" ontouchstart="send('r')" ontouchend="stop()" ontouchcancel="stop()">Wrist Roll R</button>
         
         <div class="label">Gripper</div>
-        <button onmousedown="send('o')" onmouseup="stop()" ontouchstart="send('o')" ontouchend="stop()" style="background:#e63946">OPEN</button>
-        <button onmousedown="send('c')" onmouseup="stop()" ontouchstart="send('c')" ontouchend="stop()" style="background:#4a4e69">CLOSE</button>
+        <button onmousedown="send('o')" onmouseup="stop()" onmouseleave="stop()" ontouchstart="send('o')" ontouchend="stop()" ontouchcancel="stop()" style="background:#e63946">OPEN</button>
+        <button onmousedown="send('c')" onmouseup="stop()" onmouseleave="stop()" ontouchstart="send('c')" ontouchend="stop()" ontouchcancel="stop()" style="background:#4a4e69">CLOSE</button>
     </div>
 
     <div class="speed-box">
@@ -71,7 +71,7 @@
     async function stop() { if (w) await w.write(new TextEncoder().encode('f')); }
     async function upS(v) { 
         document.getElementById('sv').innerText = v + "%"; 
-        if (w) await w.write(new TextEncoder().encode('V' + v)); 
+        if (w) await w.write(new TextEncoder().encode('V' + v + '\n')); 
     }
 </script>
 </body>

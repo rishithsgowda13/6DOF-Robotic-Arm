@@ -5,10 +5,11 @@ Servo base, shoulder, elbow, wristP, wristR, gripper;
 int pBase=90, pShdr=90, pElbow=90, pWP=90, pWR=90, pGrip=20;
 char activeCommand = ' '; 
 unsigned long lastMoveTime = 0;
-int stepDelay = 20; 
+int stepDelay = 52; 
 
 void setup() {
   Serial.begin(9600);
+  Serial.setTimeout(50);
   base.attach(3); shoulder.attach(5); elbow.attach(6);
   wristP.attach(9); wristR.attach(10); gripper.attach(11);
   
@@ -21,7 +22,7 @@ void loop() {
   if (Serial.available() > 0) {
     char in = Serial.read();
     if (in == 'V') {
-      int speedPct = Serial.parseInt();
+      int speedPct = constrain(Serial.parseInt(), 1, 100);
       // Map 1-100% to 100ms-5ms delay (higher % = faster speed)
       stepDelay = map(speedPct, 1, 100, 100, 5); 
     } else {
