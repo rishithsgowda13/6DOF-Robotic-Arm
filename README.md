@@ -117,7 +117,3 @@ flowchart LR
 4. Open `http://localhost:3000` in your browser.
 
 ---
-
-## Media & Demo
-
-<!-- TODO: Add demo GIF and build photos in ./assets/ -->
