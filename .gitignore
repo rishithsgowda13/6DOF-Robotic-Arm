@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Environment & Secrets
+.env
+.env.*
+
+# Logs & OS Junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arduino Build Artifacts
+build/
+*.hex
+*.elf
+*.bin
+
+# IDE / Editor
+.vscode/
+.idea/

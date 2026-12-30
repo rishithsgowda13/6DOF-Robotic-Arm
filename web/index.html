@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tech Nexus - Hold-to-Move Control</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; flex-direction: column; align-items: center; padding: 20px; user-select: none; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-top: 10px solid #004a99; width: 520px; }
+        h2 { color: #004a99; text-align: center; margin: 0; text-transform: uppercase; }
+        .status { text-align: center; font-size: 0.8em; margin-bottom: 20px; font-weight: bold; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        button { 
+            padding: 20px; background: #004a99; color: white; border: none; border-radius: 12px; 
+            font-weight: bold; cursor: pointer; transition: 0.2s; touch-action: none;
+        }
+        button:active { background: #003366; }
+        .label { grid-column: span 2; color: #888; font-size: 0.7em; text-align: center; margin-top: 15px; text-transform: uppercase; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        .speed-box { background: #f8f9fa; padding: 15px; border-radius: 12px; margin: 20px 0; border: 1px solid #eee; }
+        input[type=range] { width: 100%; accent-color: #004a99; cursor: pointer; }
+        .btn-connect { background: #28a745; width: 100%; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>TECH NEXUS DASHBOARD</h2>
+    <div class="status" id="status" style="color: #dc3545;">DISCONNECTED</div>
+    <button class="btn-connect" onclick="connect()">Connect to Arduino</button>
+
+    <div class="grid">
+        <div class="label">Shoulder & Base</div>
+        <button onmousedown="send('A')" onmouseup="stop()" ontouchstart="send('A')" ontouchend="stop()">Shoulder UP</button> 
+        <button onmousedown="send('B')" onmouseup="stop()" ontouchstart="send('B')" ontouchend="stop()">Shoulder DN</button>
+        
+        <button onmousedown="send('D')" onmouseup="stop()" ontouchstart="send('D')" ontouchend="stop()">Base LEFT</button>   
+        <button onmousedown="send('C')" onmouseup="stop()" ontouchstart="send('C')" ontouchend="stop()">Base RIGHT</button>
+        
+        <div class="label">Elbow & Wrist</div>
+        <button onmousedown="send('w')" onmouseup="stop()" ontouchstart="send('w')" ontouchend="stop()">Elbow UP</button>    
+        <button onmousedown="send('s')" onmouseup="stop()" ontouchstart="send('s')" ontouchend="stop()">Elbow DN</button>
+        <button onmousedown="send('u')" onmouseup="stop()" ontouchstart="send('u')" ontouchend="stop()">Wrist P UP</button> 
+        <button onmousedown="send('j')" onmouseup="stop()" ontouchstart="send('j')" ontouchend="stop()">Wrist P DN</button>
+        <button onmousedown="send('e')" onmouseup="stop()" ontouchstart="send('e')" ontouchend="stop()">Wrist Roll L</button>  
+        <button onmousedown="send('r')" onmouseup="stop()" ontouchstart="send('r')" ontouchend="stop()">Wrist Roll R</button>
+        
+        <div class="label">Gripper</div>
+        <button onmousedown="send('o')" onmouseup="stop()" ontouchstart="send('o')" ontouchend="stop()" style="background:#e63946">OPEN</button>
+        <button onmousedown="send('c')" onmouseup="stop()" ontouchstart="send('c')" ontouchend="stop()" style="background:#4a4e69">CLOSE</button>
+    </div>
+
+    <div class="speed-box">
+        <div style="display:flex; justify-content:space-between; font-size:0.8em; font-weight:bold;">
+            <span>MOVEMENT SPEED</span> <span id="sv">50%</span>
+        </div>
+        <input type="range" min="1" max="100" value="50" oninput="upS(this.value)">
+    </div>
+</div>
+
+<script>
+    let p, w;
+    async function connect() {
+        try {
+            p = await navigator.serial.requestPort();
+            await p.open({ baudRate: 9600 });
+            w = p.writable.getWriter();
+            document.getElementById('status').innerText = "CONNECTED";
+            document.getElementById('status').style.color = "#28a745";
+        } catch (e) { alert("Select COM Port!"); }
+    }
+    async function send(c) { if (w) await w.write(new TextEncoder().encode(c)); }
+    async function stop() { if (w) await w.write(new TextEncoder().encode('f')); }
+    async function upS(v) { 
+        document.getElementById('sv').innerText = v + "%"; 
+        if (w) await w.write(new TextEncoder().encode('V' + v)); 
+    }
+</script>
+</body>
+</html>
